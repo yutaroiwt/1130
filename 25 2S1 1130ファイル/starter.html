@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+    <style>
+        footer {
+            position: fixed;
+            bottom: 60px;
+            left: 10px;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a-scene>
+        <a-sky color="lightblue"></a-sky>
+        <a-entity id="avatar" gltf-model="robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
+            view:third;
+            avatarDirection:180;
+            walk: Robot_Walking;
+            idle: Robot_Wave;
+            cameraFollow:false;
+            moveSpeed: 1;
+            ">
+        </a-entity>
+
+        <a-entity id="map" gltf-model="sabaku.glb" position="0 0 0" scale="0.1 0.1 0.1" walkable>
+        </a-entity>
+        <a-entity id="house" gltf-model="cabin.glb" position="-6 0 -7" scale="10 10 10">
+        </a-entity>
+        <a-entity
+        id="horse"
+        gltf-model="horse.glb"
+        position="-1 0 -7"
+        scale="0.5 0.5 0.5"
+        ground="#map"
+        solid
+        avatar-motion="idle:Idle"
+        
+        ></a-entity>
+        <a-entity
+        id="circle"
+        gltf-model="circle.glb"
+        position="2 0.2 -3"
+        scale="2 2 2"
+        ground="#map"
+        avatar-motion="idle:MagicCircle_Loop"
+        ></a-entity>
+    </a-scene>
+
+    <footer>
+        <a href="https://poly.pizza/m/a1HnTCHfE34">Desert</a>
+        by Poly by Google
+        [<a href="https://creativecommons.org/licenses/by/3.0/">CC-BY</a>]
+        via Poly Pizza
+    </footer>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+        const horse = document.getElementById("horse");
+        const horseSound = new Audio("horseSound.mp3");
+        const circle = document.getElementById("circle");
+
+        function checkHorse(){
+
+            if(isNear(avatar, horse, 2.5)){
+                horse.setAttribute("avatar-motion","idle","Gallop_Jump");
+                horseSound.play();
+
+            }else{
+                horse.setAttribute("avatar-motion","idle","Idel");
+
+            }
+        }
+        setInterval(checkHorse,100);
+        function checkWarp(){
+            if(isNear(avatar,circle,0.5)){
+                const player = avatar.components.avatar.controls.player;
+                player.setAttribute("position","-17.9693 -2.4547,-3");
+            }
+            
+        }
+        setInterval(checkWarp,100)
+    </script>
+</body>
+
+</html>
